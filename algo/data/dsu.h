@@ -13,7 +13,7 @@ public:
     dsu(int n) : p(n, -1) {}
 
     int find(int x) {
-        if (p[x] < 0) return 0;
+        if (p[x] < 0) return x;
         return p[x] = find(p[x]);
     }
 
