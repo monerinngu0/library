@@ -39,6 +39,27 @@ public:
         return true;
     }
 
+    std::vector<std::vector<int>> groups() {
+        int n = p.size();
+
+        std::vector<int> id(n, -1);
+        std::vector<std::vector<int>> res;
+
+        for (int i = 0; i < n; i++) {
+            int r = find(i);
+
+            if (id[r] == -1) {
+                id[r] = res.size();
+                res.emplace_back();
+                res.back().reserve(-p[r]);
+            }
+
+            res[id[r]].push_back(i);
+        }
+
+        return res;
+    }
+
 private:
     std::vector<int> p;
 };
